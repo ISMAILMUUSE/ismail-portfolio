@@ -1,0 +1,138 @@
+/* Import Google Font for modern look */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+
+/* Global Reset and Typography */
+body {
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #f9fafb, #eef2ff);
+  color: #a4cf08ff; /* Tailwind gray-800 */
+  transition: background 0.5s ease;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* App container */
+.app-container {
+  max-width: 30000px;
+  margin: 0 auto;
+  padding: 0 1.0rem;
+}
+
+/* Header enhancements */
+header {
+  text-align: left;
+  padding: 4rem 0;
+  background: linear-gradient(90deg, #058f653f, #4d0fb1ff);
+  color: white;
+  /* border-bottom-left-radius: 50px;
+  border-bottom-right-radius: 50px; */
+  box-shadow: 0 8px 16px rgba(58, 237, 103, 0.3);
+  transition: transform 0.4s ease;
+}
+
+header:hover {
+  transform: scale(1.02);
+}
+
+/* Animated text in header */
+header h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  animation: fadeInDown 1s ease-in-out;
+}
+
+header p {
+  font-size: 1.25rem;
+  margin-top: 0.5rem;
+  opacity: 0.9;
+}
+
+/* Project section styles */
+section {
+  padding: 4rem 0;
+}
+
+h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #374151; /* Tailwind gray-700 */
+  position: relative;
+}
+
+h2::after {
+  content: '';
+  display: block;
+  width: 80px;
+  height: 4px;
+  background-color: #7c3aed;
+  margin: 0.5rem auto 0;
+  border-radius: 2px;
+}
+
+/* Project card styling */
+.project-card {
+  background-color: #000000ff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(14, 226, 78, 0.2);
+}
+
+/* Fancy gradient border on hover */
+.project-card::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  border-radius: 18px;
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+/* Text inside project cards */
+.project-card h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #111827; /* Tailwind gray-900 */
+}
+
+.project-card p {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  color: #0f54b4ff; /* Tailwind gray-600 */
+  line-height: 1.5;
+}
+
+/* Keyframes for header animation */
+@keyframes fadeInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
