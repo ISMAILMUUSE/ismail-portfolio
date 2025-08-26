@@ -1,24 +1,41 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 const Header: React.FC = () => {
-  const navLinks = ["Home", "CV", "Projects", "Achievements", "Hobbies"];
+  const navLinks = [
+    { name: "Home", path: "/" },
+    { name: "CV", path: "/cv" },
+    { name: "Projects", path: "/projects" },
+    { name: "Achievements", path: "/achievements" },
+    { name: "Hobbies", path: "/hobbies" },
+  ];
 
   return (
-    <header className="bg-black text-white shadow-lg sticky top-0 z-50">
+    <motion.header
+      initial={{ y: -80 }}
+      animate={{ y: 0 }}
+      transition={{ duration: 0.6 }}
+      className="bg-gradient-to-r from-gray-900 via-gray-800 to-blue-700 shadow-lg sticky top-0 z-50 backdrop-blur-md"
+    >
       <div className="container mx-auto flex justify-between items-center py-4 px-6">
+        
         {/* Profile Section */}
         <div className="flex items-center space-x-4">
           <motion.img
-            src="https://scontent.febb9-1.fna.fbcdn.net/v/t39.30808-1/532261955_2176073189572077_3235954012115276005_n.jpg?stp=cp6_dst-jpg_s200x200_tt6&_nc_cat=106&ccb=1-7&_nc_sid=e99d92&_nc_ohc=QXBN3cn5hCsQ7kNvwEKYOHj&_nc_oc=AdlDoLGQ4zjxXM-OwKvSJj9cwNG6APMD5v_pb42heAMg-P8_GbwYQFIo5X_q_vERzkQ&_nc_zt=24&_nc_ht=scontent.febb9-1.fna&_nc_gid=zDqAt6TBxoLL8Ykn6Jkwmw&oh=00_AfV4tOUrONTwbfBir7V9r6M4fwj1UQWNHWQcF1akohE-6Q&oe=68AE6861"
+            src="https://scontent.febb9-1.fna.fbcdn.net/v/t39.30808-6/486174143_2057792548066809_1872882940017539903_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=103&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=tIwihl5rxwMQ7kNvwFtMxFe&_nc_oc=Adn1QmPcV_Nmo0bxGdFI7eWeY59x2NdYN3Rsakz2_fM8pLjDtrXLXfEdjLRTqdizmnY&_nc_zt=23&_nc_ht=scontent.febb9-1.fna&_nc_gid=-sAVdNdCFgmQmOO8RtquQA&oh=00_AfU_VQknrr0chwjnVtxKfjFLgMHDvVdDL1z5tUCejmWQIw&oe=68B39A2A" // Change to your actual image path
             alt="Profile"
-            className="w-14 h-14 rounded-full border-4 border-gray-300 shadow-md object-cover"
-            whileHover={{ scale: 1.15 }}
-            transition={{ type: "spring", stiffness: 300 }}
+            className="w-14 h-14 rounded-full border-4 border-blue-500 shadow-lg object-cover hover:shadow-[0_0_20px_#3b82f6]"
+            whileHover={{ scale: 1.15, rotate: 3 }}
+            transition={{ type: "spring", stiffness: 250 }}
           />
           <div>
-            <h1 className="text-xl font-extrabold tracking-wide">Ismail</h1>
-            <p className="text-sm text-gray-400">Front-End Software Developer</p>
+            <h1 className="text-2xl font-extrabold text-white tracking-wide">
+              Ismail
+            </h1>
+            <p className="text-sm text-gray-400 font-medium">
+              Front-End Software Developer
+            </p>
           </div>
         </div>
 
@@ -29,22 +46,22 @@ const Header: React.FC = () => {
               <motion.li
                 key={index}
                 className="relative group cursor-pointer font-semibold text-lg"
-                whileHover={{ scale: 1.1 }}
+                whileHover={{ scale: 1.08 }}
               >
-                <a
-                  href={`#${link.toLowerCase()}`}
-                  className="transition-colors duration-300 text-gray-200 hover:text-white"
+                <Link
+                  to={link.path}
+                  className="transition-all duration-300 text-gray-200 hover:text-blue-400"
                 >
-                  {link}
-                </a>
-                {/* Underline Animation */}
-                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-white group-hover:w-full transition-all duration-300"></span>
+                  {link.name}
+                </Link>
+                {/* Blue underline */}
+                <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-blue-500 group-hover:w-full transition-all duration-500 ease-in-out"></span>
               </motion.li>
             ))}
           </ul>
         </nav>
       </div>
-    </header>
+    </motion.header>
   );
 };
 
