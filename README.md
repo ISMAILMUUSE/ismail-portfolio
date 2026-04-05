@@ -11,6 +11,13 @@ In the project directory, you can run:
 Runs the app in the development mode.\
 Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
 
+> **Note:** the portfolio uses a dark theme and the new "My Skills" section with glassmorphism cards. Install the `react-icons` package for technology logos:
+>
+> ```bash
+> npm install react-icons
+> ```
+
+
 The page will reload if you make edits.\
 You will also see any lint errors in the console.
 
